@@ -9,7 +9,7 @@ text given to the policy changes.
 import argparse
 import sys
 
-from gymnasium.vector import AsyncVectorEnv, SyncVectorEnv
+from lerobot.sim.local_vector_env import LocalVectorEnv
 
 CONDITIONS = ["original", "empty", "nonsense", "swapped"]
 NONSENSE = "purple clouds whisper to the seventh calendar"
@@ -52,8 +52,7 @@ def patch_instructions(condition, instructions):
 
         return call
 
-    for cls in (SyncVectorEnv, AsyncVectorEnv):
-        cls.call = patched(cls.call)
+    LocalVectorEnv.call = patched(LocalVectorEnv.call)
     return seen
 
 
