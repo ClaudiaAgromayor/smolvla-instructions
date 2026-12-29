@@ -1,0 +1,77 @@
+"""Evaluate SmolVLA on LIBERO while changing the instruction it receives.
+
+    python run_condition.py --condition swapped [lerobot-eval arguments...]
+
+The scene, the robot and the success check of each task stay the same; only the
+text given to the policy changes.
+"""
+
+import argparse
+import sys
+
+from gymnasium.vector import AsyncVectorEnv, SyncVectorEnv
+
+CONDITIONS = ["original", "empty", "nonsense", "swapped"]
+NONSENSE = "purple clouds whisper to the seventh calendar"
+
+
+def task_instructions(suite):
+    from libero.libero import benchmark
+
+    tasks = benchmark.get_benchmark_dict()[suite]()
+    return [tasks.get_task(i).language for i in range(tasks.n_tasks)]
+
+
+def rewrite(text, condition, instructions):
+    """The instruction the policy sees instead of `text`."""
+    if condition == "empty":
+        return ""
+    if condition == "nonsense":
+        return NONSENSE
+    if condition == "swapped":
+        # the instruction of the next task in the suite
+        return instructions[(instructions.index(text) + 1) % len(instructions)]
+    return text
+
+
+def patch_instructions(condition, instructions):
+    """LeRobot asks each environment for its task_description; change the answer."""
+    seen = {}
+
+    def patched(original_call):
+        def call(env, name, *args, **kwargs):
+            result = original_call(env, name, *args, **kwargs)
+            if name != "task_description":
+                return result
+            new = tuple(rewrite(text, condition, instructions) for text in result)
+            for old, replacement in zip(result, new):
+                if old not in seen:
+                    seen[old] = replacement
+                    print(f'\n[instruction] "{old}" -> "{replacement}"', flush=True)
+            return new
+
+        return call
+
+    for cls in (SyncVectorEnv, AsyncVectorEnv):
+        cls.call = patched(cls.call)
+    return seen
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--condition", choices=CONDITIONS, required=True)
+    parser.add_argument("--suite", default="libero_goal")
+    args, lerobot_args = parser.parse_known_args()
+
+    from lerobot.scripts.lerobot_eval import main as lerobot_eval
+
+    seen = patch_instructions(args.condition, task_instructions(args.suite))
+    sys.argv = ["lerobot-eval", f"--env.task={args.suite}", *lerobot_args]
+    lerobot_eval()
+
+    if not seen:
+        sys.exit("ERROR: the instruction was never intercepted, so these results are not valid.")
+
+
+if __name__ == "__main__":
+    main()
