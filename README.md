@@ -38,9 +38,26 @@ exact words: asking for the same thing differently lowers success from 89 % to
 | put the bowl on the plate | 10/10 | 8/10 | 0/10 |
 | put the wine bottle on the rack | 8/10 | 5/10 | 0/10 |
 
-There is one wording of each kind per task and 10 episodes each. The failed
-episodes have not been inspected yet. The wordings are listed in
-[paraphrases.json](paraphrases.json).
+There is one wording of each kind per task and 10 episodes each. The wordings
+are listed in [paraphrases.json](paraphrases.json).
+
+## What happens when it fails
+
+![The bowl is moved instead of the plate](media/rephrased_example.png)
+
+Asked to "slide the plate until it sits in front of the stove", the policy never
+touches the plate. In 9 of 10 episodes it takes the bowl to the front of the
+stove: the place is right and the object is wrong.
+
+Videos of three rephrased tasks that scored 0/10:
+
+| Instruction given | What the robot does | Videos |
+|---|---|---|
+| move the bowl up onto the cabinet | picks up the bowl but does not put it on the cabinet; in two episodes it opens a drawer | [10 episodes](media/rephrased_videos/bowl_on_cabinet) |
+| slide the plate until it sits in front of the stove | moves the bowl to the stove and leaves the plate where it was | [10 episodes](media/rephrased_videos/push_plate) |
+| switch the stove on | reaches towards the stove but does not turn it on; in some episodes it takes the bowl there | [10 episodes](media/rephrased_videos/turn_on_stove) |
+
+The other failed episodes have not been inspected.
 
 ## Does it follow the new instruction?
 
