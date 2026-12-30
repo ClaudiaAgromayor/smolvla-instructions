@@ -1,0 +1,17 @@
+{
+  "condition": "synonyms",
+  "successes_per_task": [
+    3,
+    0,
+    0,
+    1,
+    1,
+    3,
+    0,
+    4,
+    0,
+    0
+  ],
+  "episodes_per_task": 10,
+  "success_percent": 12.0
+}

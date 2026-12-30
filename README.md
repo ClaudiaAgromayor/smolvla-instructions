@@ -18,7 +18,7 @@ fall when the instruction no longer asks for it.
 | nonsense | an unrelated sentence | 0 % (100 episodes) |
 | swapped | the instruction of another task | 0 % (100 episodes) |
 | rephrased | same meaning, same object names | pending |
-| synonyms | same sentence, different object names | pending |
+| synonyms | same sentence, different object names | 12 % (100 episodes) |
 
 Without the task's own instruction the policy never reaches the original goal,
 so on LIBERO-Goal its behaviour does depend on the text. The ten tasks share a
