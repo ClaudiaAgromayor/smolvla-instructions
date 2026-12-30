@@ -7,12 +7,15 @@ text given to the policy changes.
 """
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
 from lerobot.sim.local_vector_env import LocalVectorEnv
 
-CONDITIONS = ["original", "empty", "nonsense", "swapped"]
+CONDITIONS = ["original", "empty", "nonsense", "swapped", "rephrased", "synonyms"]
 NONSENSE = "purple clouds whisper to the seventh calendar"
+PARAPHRASES = json.loads((Path(__file__).parent / "paraphrases.json").read_text())
 
 
 def task_instructions(suite):
@@ -31,6 +34,8 @@ def rewrite(text, condition, instructions):
     if condition == "swapped":
         # the instruction of the next task in the suite
         return instructions[(instructions.index(text) + 1) % len(instructions)]
+    if condition in ("rephrased", "synonyms"):
+        return PARAPHRASES[text][condition]
     return text
 
 
@@ -64,7 +69,13 @@ def main():
 
     from lerobot.scripts.lerobot_eval import main as lerobot_eval
 
-    seen = patch_instructions(args.condition, task_instructions(args.suite))
+    instructions = task_instructions(args.suite)
+    if args.condition in ("rephrased", "synonyms"):
+        missing = [text for text in instructions if text not in PARAPHRASES]
+        if missing:
+            sys.exit(f"ERROR: no paraphrase for {missing}")
+
+    seen = patch_instructions(args.condition, instructions)
     sys.argv = ["lerobot-eval", f"--env.task={args.suite}", *lerobot_args]
     lerobot_eval()
 

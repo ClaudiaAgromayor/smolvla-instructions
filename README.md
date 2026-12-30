@@ -17,11 +17,16 @@ fall when the instruction no longer asks for it.
 | empty | nothing | 0 % (100 episodes) |
 | nonsense | an unrelated sentence | 0 % (100 episodes) |
 | swapped | the instruction of another task | 0 % (100 episodes) |
+| rephrased | same meaning, same object names | pending |
+| synonyms | same sentence, different object names | pending |
 
 Without the task's own instruction the policy never reaches the original goal,
 so on LIBERO-Goal its behaviour does depend on the text. The ten tasks share a
 scene, which makes the instruction the only cue to what is wanted. These runs do
 not show how the policy handles wordings or tasks it was not trained on.
+
+The wordings used by `rephrased` and `synonyms` are listed in
+[paraphrases.json](paraphrases.json).
 
 ## Does it follow the new instruction?
 
@@ -38,7 +43,7 @@ Needs a GPU and a working LeRobot installation with LIBERO.
 
 ```bash
 conda activate lerobot
-bash run.sh swapped        # or: original, empty, nonsense
+bash run.sh swapped        # or: original, empty, nonsense, rephrased, synonyms
 ```
 
 Each condition is 100 episodes and takes about half an hour on an RTX 5080.

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Run one condition:  bash run.sh original|empty|nonsense|swapped [episodes per task]
+# Run one condition:  bash run.sh <condition> [episodes per task]
 set -euo pipefail
 
-CONDITION=${1:?usage: bash run.sh original|empty|nonsense|swapped [episodes]}
+CONDITION=${1:?usage: bash run.sh original|empty|nonsense|swapped|rephrased|synonyms [episodes]}
 EPISODES=${2:-10}
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT="$HERE/outputs/${CONDITION}_$(date +%Y%m%d_%H%M%S)"
