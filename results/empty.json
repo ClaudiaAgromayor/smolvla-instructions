@@ -1,0 +1,17 @@
+{
+  "condition": "empty",
+  "successes_per_task": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "episodes_per_task": 10,
+  "success_percent": 0.0
+}

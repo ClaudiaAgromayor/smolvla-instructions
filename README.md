@@ -14,9 +14,14 @@ fall when the instruction no longer asks for it.
 | Condition | Instruction given to the policy | Success at the original goal |
 |---|---|---|
 | original | the task's own instruction | 89 % (100 episodes) |
-| empty | nothing | pending |
-| nonsense | an unrelated sentence | pending |
-| swapped | the instruction of another task | pending |
+| empty | nothing | 0 % (100 episodes) |
+| nonsense | an unrelated sentence | 0 % (100 episodes) |
+| swapped | the instruction of another task | 0 % (100 episodes) |
+
+Without the task's own instruction the policy never reaches the original goal,
+so on LIBERO-Goal its behaviour does depend on the text. The ten tasks share a
+scene, which makes the instruction the only cue to what is wanted. These runs do
+not show how the policy handles wordings or tasks it was not trained on.
 
 ## Running it
 
