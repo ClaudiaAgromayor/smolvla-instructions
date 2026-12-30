@@ -12,7 +12,9 @@ import sys
 import time
 from pathlib import Path
 
+import pandas as pd
 import torch
+from huggingface_hub import snapshot_download
 from lerobot.datasets.dataset_metadata import LeRobotDatasetMetadata
 from lerobot.scripts import lerobot_train
 
@@ -23,14 +25,26 @@ WORDINGS = json.loads((Path(__file__).parent / "train_paraphrases.json").read_te
 
 
 def goal_episodes():
-    """The demonstrations of the ten LIBERO-Goal tasks."""
-    episodes = LeRobotDatasetMetadata(DATASET).episodes
-    pairs = zip(episodes["episode_index"], episodes["tasks"])
-    selected = {index: tasks[0] for index, tasks in pairs if tasks[0] in WORDINGS}
+    """The demonstrations of the ten LIBERO-Goal tasks.
+
+    Each frame stores a task number, so read it from the data files and look the
+    number up in the dataset's task table.
+    """
+    tasks = LeRobotDatasetMetadata(DATASET).tasks
+    names = dict(zip(tasks["task_index"], tasks.index))
+    folder = Path(snapshot_download(DATASET, repo_type="dataset", allow_patterns="data/*"))
+    columns = ["episode_index", "task_index"]
+    frames = pd.concat(pd.read_parquet(f, columns=columns) for f in sorted(folder.glob("data/*/*.parquet")))
+    first = frames.drop_duplicates("episode_index")
+    selected = {
+        int(episode): names[task]
+        for episode, task in zip(first["episode_index"], first["task_index"])
+        if names[task] in WORDINGS
+    }
     missing = set(WORDINGS) - set(selected.values())
     if missing:
-        sys.exit(f"ERROR: no demonstrations for {sorted(missing)}")
-    return list(selected)
+        sys.exit(f"ERROR: no demonstrations for {sorted(missing)}\nTasks in the dataset:\n{tasks.to_string()}")
+    return sorted(selected)
 
 
 def patch_instructions():
