@@ -68,6 +68,25 @@ opening the drawer. In all ten episodes the bowl ends up on the stove
 ([videos](media/swapped_videos)). The videos of the other nine swaps have not
 been inspected.
 
+## A first fix: translate the instruction
+
+[translate.py](translate.py) replaces whatever is said with the closest of the
+ten trained instructions, using sentence embeddings (`all-MiniLM-L6-v2`). The
+policy is not changed.
+
+| Wording | Without translator | Translated correctly | With translator (expected) |
+|---|---|---|---|
+| rephrased | 43 % | 10/10 | 89 % |
+| synonyms | 12 % | 8/10 | 71 % |
+
+The last column is not a new simulation: a correct translation gives the policy
+exactly its training sentence, so it is taken from the `original` run, and a
+wrong translation counts as a failure. The two mistakes are in
+[translator.json](results/translator.json).
+
+It only helps with tasks the policy already knows. It always picks one of the
+ten, even for a request such as "bring me a coffee".
+
 ## Running it
 
 Needs a GPU and a working LeRobot installation with LIBERO.
@@ -75,6 +94,7 @@ Needs a GPU and a working LeRobot installation with LIBERO.
 ```bash
 conda activate lerobot
 bash run.sh swapped        # or: original, empty, nonsense, rephrased, synonyms
+python translate.py        # or: python translate.py "switch the stove on"
 ```
 
 Each condition is 100 episodes and can take up to about two hours on an RTX 5080.

@@ -1,0 +1,21 @@
+{
+  "rephrased": {
+    "correct": 10,
+    "expected_success_percent": 89.0,
+    "mistakes": []
+  },
+  "synonyms": {
+    "correct": 8,
+    "expected_success_percent": 71.0,
+    "mistakes": [
+      {
+        "said": "put the deep dish on the cooker",
+        "translated_to": "put the bowl on the plate"
+      },
+      {
+        "said": "put the tall dark bottle on the wooden stand",
+        "translated_to": "put the wine bottle on top of the cabinet"
+      }
+    ]
+  }
+}
