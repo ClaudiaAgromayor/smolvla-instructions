@@ -17,15 +17,29 @@ fall when the instruction no longer asks for it.
 | empty | nothing | 0 % (100 episodes) |
 | nonsense | an unrelated sentence | 0 % (100 episodes) |
 | swapped | the instruction of another task | 0 % (100 episodes) |
-| rephrased | same meaning, same object names | pending |
+| rephrased | same meaning, same object names | 43 % (100 episodes) |
 | synonyms | same sentence, different object names | 12 % (100 episodes) |
 
 Without the task's own instruction the policy never reaches the original goal,
-so on LIBERO-Goal its behaviour does depend on the text. The ten tasks share a
-scene, which makes the instruction the only cue to what is wanted. These runs do
-not show how the policy handles wordings or tasks it was not trained on.
+so on LIBERO-Goal its behaviour does depend on the text. It also depends on the
+exact words: asking for the same thing differently lowers success from 89 % to
+43 %, and to 12 % when the objects are called by other names.
 
-The wordings used by `rephrased` and `synonyms` are listed in
+| Task | original | rephrased | synonyms |
+|---|---|---|---|
+| open the middle drawer of the cabinet | 10/10 | 9/10 | 3/10 |
+| put the bowl on the stove | 10/10 | 10/10 | 0/10 |
+| put the wine bottle on top of the cabinet | 9/10 | 7/10 | 0/10 |
+| open the top drawer and put the bowl inside | 8/10 | 0/10 | 1/10 |
+| put the bowl on top of the cabinet | 9/10 | 0/10 | 1/10 |
+| push the plate to the front of the stove | 10/10 | 0/10 | 3/10 |
+| put the cream cheese in the bowl | 5/10 | 4/10 | 0/10 |
+| turn on the stove | 10/10 | 0/10 | 4/10 |
+| put the bowl on the plate | 10/10 | 8/10 | 0/10 |
+| put the wine bottle on the rack | 8/10 | 5/10 | 0/10 |
+
+There is one wording of each kind per task and 10 episodes each. The failed
+episodes have not been inspected yet. The wordings are listed in
 [paraphrases.json](paraphrases.json).
 
 ## Does it follow the new instruction?
@@ -46,7 +60,7 @@ conda activate lerobot
 bash run.sh swapped        # or: original, empty, nonsense, rephrased, synonyms
 ```
 
-Each condition is 100 episodes and takes about half an hour on an RTX 5080.
+Each condition is 100 episodes and can take up to about two hours on an RTX 5080.
 
 ## Related work
 

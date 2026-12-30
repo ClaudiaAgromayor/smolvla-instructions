@@ -1,0 +1,17 @@
+{
+  "condition": "rephrased",
+  "successes_per_task": [
+    9,
+    10,
+    7,
+    0,
+    0,
+    0,
+    4,
+    0,
+    8,
+    5
+  ],
+  "episodes_per_task": 10,
+  "success_percent": 43.0
+}
