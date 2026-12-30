@@ -23,6 +23,15 @@ so on LIBERO-Goal its behaviour does depend on the text. The ten tasks share a
 scene, which makes the instruction the only cue to what is wanted. These runs do
 not show how the policy handles wordings or tasks it was not trained on.
 
+## Does it follow the new instruction?
+
+![Same scene with two different instructions](media/swapped_example.png)
+
+In the first task, the policy was told to put the bowl on the stove instead of
+opening the drawer. In all ten episodes the bowl ends up on the stove
+([videos](media/swapped_videos)). The videos of the other nine swaps have not
+been inspected.
+
 ## Running it
 
 Needs a GPU and a working LeRobot installation with LIBERO.
