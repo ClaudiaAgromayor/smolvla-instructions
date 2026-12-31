@@ -23,7 +23,7 @@ python "$HERE/finetune.py" \
 
 export POLICY="$TRAIN/checkpoints/last/pretrained_model"
 if [ "$MODE" = test ]; then
-  NAME=test_rephrased bash "$HERE/run.sh" rephrased 1
+  RUN_NAME=test_rephrased bash "$HERE/run.sh" rephrased 1
 else
   for condition in original rephrased synonyms; do
     bash "$HERE/run.sh" "$condition"
