@@ -87,6 +87,43 @@ wrong translation counts as a failure. The two mistakes are in
 It only helps with tasks the policy already knows. It always picks one of the
 ten, even for a request such as "bring me a coffee".
 
+## A second fix: train on many wordings
+
+The policy was fine-tuned on the LIBERO-Goal demonstrations. At every step each
+instruction was replaced by the original or one of nine other wordings
+([train_paraphrases.json](train_paraphrases.json)). None of them is a test
+sentence, and the substitute words used in `synonyms` were left out. Training
+ran for 10,000 steps with batch size 16 and the vision encoder frozen.
+
+| Wording | Before | After |
+|---|---|---|
+| original | 89 % | 79 % |
+| rephrased | 43 % | 73 % |
+| synonyms | 12 % | 24 % |
+
+| Task | original | rephrased | synonyms |
+|---|---|---|---|
+| open the middle drawer of the cabinet | 10 → 9 | 9 → 9 | 3 → 4 |
+| put the bowl on the stove | 10 → 10 | 10 → 10 | 0 → 0 |
+| put the wine bottle on top of the cabinet | 9 → 8 | 7 → 9 | 0 → 6 |
+| open the top drawer and put the bowl inside | 8 → 4 | 0 → 5 | 1 → 3 |
+| put the bowl on top of the cabinet | 9 → 10 | 0 → 10 | 1 → 1 |
+| push the plate to the front of the stove | 10 → 9 | 0 → 2 | 3 → 1 |
+| put the cream cheese in the bowl | 5 → 6 | 4 → 5 | 0 → 0 |
+| turn on the stove | 10 → 8 | 0 → 8 | 4 → 9 |
+| put the bowl on the plate | 10 → 9 | 8 → 10 | 0 → 0 |
+| put the wine bottle on the rack | 8 → 6 | 5 → 5 | 0 → 0 |
+
+Successes out of 10 episodes.
+
+- New phrasings of known words improve a lot.
+- Names that never appeared in training improve much less: six tasks stay at 0
+  or 1 out of 10.
+- The original instructions get worse. There is no control run trained on the
+  original sentences only, so the drop cannot yet be attributed to the new
+  wordings rather than to the extra training itself.
+- On these ten tasks the translator above is still expected to do better.
+
 ## Running it
 
 Needs a GPU and a working LeRobot installation with LIBERO.
@@ -95,9 +132,11 @@ Needs a GPU and a working LeRobot installation with LIBERO.
 conda activate lerobot
 bash run.sh swapped        # or: original, empty, nonsense, rephrased, synonyms
 python translate.py        # or: python translate.py "switch the stove on"
+bash finetune.sh full      # train, then repeat original, rephrased and synonyms
 ```
 
 Each condition is 100 episodes and can take up to about two hours on an RTX 5080.
+Training takes about four more.
 
 ## Related work
 
