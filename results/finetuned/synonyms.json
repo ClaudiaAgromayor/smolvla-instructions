@@ -1,5 +1,5 @@
 {
-  "condition": "finetuned_synonyms",
+  "condition": "synonyms",
   "successes_per_task": [
     4,
     0,

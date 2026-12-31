@@ -1,5 +1,5 @@
 {
-  "condition": "finetuned_original",
+  "condition": "original",
   "successes_per_task": [
     9,
     10,

@@ -1,6 +1,6 @@
 """Evaluate SmolVLA on LIBERO while changing the instruction it receives.
 
-    python run_condition.py --condition swapped [lerobot-eval arguments...]
+    python evaluation/run_condition.py --condition swapped [lerobot-eval arguments...]
 
 The scene, the robot and the success check of each task stay the same; only the
 text given to the policy changes.
@@ -15,7 +15,8 @@ from lerobot.sim.local_vector_env import LocalVectorEnv
 
 CONDITIONS = ["original", "empty", "nonsense", "swapped", "rephrased", "synonyms"]
 NONSENSE = "purple clouds whisper to the seventh calendar"
-PARAPHRASES = json.loads((Path(__file__).parent / "paraphrases.json").read_text())
+ROOT = Path(__file__).resolve().parents[1]
+PARAPHRASES = json.loads((ROOT / "instructions" / "test.json").read_text())
 
 
 def task_instructions(suite):

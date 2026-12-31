@@ -1,7 +1,7 @@
 """Translate an instruction into the closest one the policy was trained on.
 
-    python translate.py                          test it on paraphrases.json
-    python translate.py "switch the stove on"    translate your own sentences
+    python translator/translate.py                          test it on instructions/test.json
+    python translator/translate.py "switch the stove on"    translate your own sentences
 """
 
 import json
@@ -12,8 +12,8 @@ import torch
 from transformers import AutoModel, AutoTokenizer
 
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-HERE = Path(__file__).parent
-PARAPHRASES = json.loads((HERE / "paraphrases.json").read_text())
+ROOT = Path(__file__).resolve().parents[1]
+PARAPHRASES = json.loads((ROOT / "instructions" / "test.json").read_text())
 KNOWN = list(PARAPHRASES)  # the ten instructions the policy was trained on
 
 
@@ -45,7 +45,7 @@ def evaluate(translator):
     A correct translation gives the policy exactly its training sentence, so the
     expected success of that task is the one measured with the original text.
     """
-    original = json.loads((HERE / "results" / "original.json").read_text())
+    original = json.loads((ROOT / "results" / "pretrained" / "original.json").read_text())
     total = len(KNOWN) * original["episodes_per_task"]
     report = {}
 
@@ -66,7 +66,7 @@ def evaluate(translator):
             print(f'  "{mistake["said"]}" -> "{mistake["translated_to"]}"')
         report[kind] = {"correct": correct, "expected_success_percent": expected, "mistakes": mistakes}
 
-    output = HERE / "results" / "translator.json"
+    output = ROOT / "results" / "translator.json"
     output.write_text(json.dumps(report, indent=2) + "\n")
     print(f"saved {output}")
 

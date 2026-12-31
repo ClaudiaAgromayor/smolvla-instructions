@@ -1,11 +1,13 @@
 """Print success per task from a lerobot-eval folder and save it in results/.
 
-    python summarize.py <eval folder> <name>
+    python evaluation/summarize.py <eval folder> <model>/<condition>
 """
 
 import json
 import sys
 from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
 
 
 def summarize(eval_info):
@@ -27,9 +29,10 @@ def main():
         print(f"task {task_id}: {w}/{n}")
     print(f"TOTAL {name}: {wins}/{total} = {100 * wins / total:.1f} %")
 
-    output = Path(__file__).parent / "results" / f"{name}.json"
+    output = RESULTS / f"{name}.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(
-        {"condition": name, "successes_per_task": [tasks[i][0] for i in sorted(tasks)],
+        {"condition": output.stem, "successes_per_task": [tasks[i][0] for i in sorted(tasks)],
          "episodes_per_task": total // len(tasks), "success_percent": 100 * wins / total},
         indent=2) + "\n")
     print(f"saved {output}")

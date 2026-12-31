@@ -1,5 +1,5 @@
 {
-  "condition": "finetuned_rephrased",
+  "condition": "rephrased",
   "successes_per_task": [
     9,
     10,

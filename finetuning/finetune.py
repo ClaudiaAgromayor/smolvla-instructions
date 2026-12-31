@@ -1,9 +1,9 @@
 """Fine-tune SmolVLA on LIBERO-Goal with many wordings of each instruction.
 
-    python finetune.py --steps=10000 [other lerobot-train arguments]
+    python finetuning/finetune.py --steps=10000 [other lerobot-train arguments]
 
 Every training example gets the original instruction or one of the wordings in
-train_paraphrases.json. None of them is a sentence used in the evaluation.
+instructions/train.json. None of them is a sentence used in the evaluation.
 """
 
 import json
@@ -21,7 +21,8 @@ from lerobot.scripts import lerobot_train
 DATASET = "lerobot/libero"
 POLICY = "lerobot/smolvla_libero"
 MIN_FREE_GB = 12
-WORDINGS = json.loads((Path(__file__).parent / "train_paraphrases.json").read_text())
+ROOT = Path(__file__).resolve().parents[1]
+WORDINGS = json.loads((ROOT / "instructions" / "train.json").read_text())
 
 
 def goal_episodes():
